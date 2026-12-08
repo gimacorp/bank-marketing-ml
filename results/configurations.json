@@ -1,0 +1,145 @@
+[
+  {
+    "label": "Tree baseline",
+    "family": "Tree",
+    "params": {}
+  },
+  {
+    "label": "RF reference",
+    "family": "RF",
+    "params": {
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "feature_mode": "sqrt",
+      "max_samples": 1.0
+    }
+  },
+  {
+    "label": "AdaBoost reference",
+    "family": "AdaBoost",
+    "params": {
+      "n_estimators": 50,
+      "learning_rate": 1.0,
+      "weak_depth": 1,
+      "min_samples_leaf": 1
+    }
+  },
+  {
+    "label": "HGB reference",
+    "family": "HGB",
+    "params": {
+      "max_iter": 100,
+      "learning_rate": 0.1,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_mode": "zero",
+      "max_features": 1.0
+    }
+  },
+  {
+    "label": "RF tuned s17",
+    "family": "RF",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 4,
+      "min_samples_leaf": 1,
+      "feature_mode": "fraction",
+      "max_samples": 0.6240178721261541,
+      "feature_fraction": 0.8912336828369689
+    }
+  },
+  {
+    "label": "RF tuned s43",
+    "family": "RF",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 4,
+      "min_samples_leaf": 11,
+      "feature_mode": "fraction",
+      "max_samples": 0.6048937270528705,
+      "feature_fraction": 0.7990572550930239
+    }
+  },
+  {
+    "label": "RF tuned s91",
+    "family": "RF",
+    "params": {
+      "n_estimators": 300,
+      "max_depth": 4,
+      "min_samples_leaf": 2,
+      "feature_mode": "fraction",
+      "max_samples": 0.748885862740061,
+      "feature_fraction": 0.7547941830979193
+    }
+  },
+  {
+    "label": "AdaBoost tuned s17",
+    "family": "AdaBoost",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.4742092933033483,
+      "weak_depth": 2,
+      "min_samples_leaf": 6
+    }
+  },
+  {
+    "label": "AdaBoost tuned s43",
+    "family": "AdaBoost",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.22001214218249046,
+      "weak_depth": 2,
+      "min_samples_leaf": 7
+    }
+  },
+  {
+    "label": "AdaBoost tuned s91",
+    "family": "AdaBoost",
+    "params": {
+      "n_estimators": 100,
+      "learning_rate": 0.5523335193882439,
+      "weak_depth": 2,
+      "min_samples_leaf": 15
+    }
+  },
+  {
+    "label": "HGB tuned s17",
+    "family": "HGB",
+    "params": {
+      "max_iter": 50,
+      "learning_rate": 0.0330026403529451,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 12,
+      "l2_mode": "positive",
+      "max_features": 0.5569032684598839,
+      "l2_regularization": 0.007310842951651274
+    }
+  },
+  {
+    "label": "HGB tuned s43",
+    "family": "HGB",
+    "params": {
+      "max_iter": 200,
+      "learning_rate": 0.020040223797694042,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 11,
+      "l2_mode": "positive",
+      "max_features": 0.5602863141098168,
+      "l2_regularization": 0.07519535747427089
+    }
+  },
+  {
+    "label": "HGB tuned s91",
+    "family": "HGB",
+    "params": {
+      "max_iter": 50,
+      "learning_rate": 0.02041769922574363,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 10,
+      "l2_mode": "positive",
+      "max_features": 0.6062429474318133,
+      "l2_regularization": 0.007898070882628123
+    }
+  }
+]

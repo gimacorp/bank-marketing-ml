@@ -1,0 +1,20 @@
+{
+  "data/bank-additional-names.txt": "10045462a4c026f858dffa159370c4270510230c1fc63c6c91ca51bba4b3df26",
+  "data/bank-additional-full.csv": "74adfc578bf77a7ff4bb1ba4a9f8709d9e3c6907342959c2c8416847e0afb4d8",
+  "reference/timing.json": "1c31c18d6f95f7bd9cbf3994f67882fd8aae7826d5e14cd9599ec6f98684b146",
+  "reference/HGB_43.json": "43b64cc6a7a2a0435ddc2fe1aeced596ea626bca666a856382e86530d7c3f27d",
+  "reference/bootstrap_block_50.npy": "3cdc34e594b2d3ecc968d019971710c1abedddafa387b3543281ec005c8a0948",
+  "reference/bootstrap_block_100.npy": "4d026225913ceed470602e23af01673f7c470162bca3d201a7e249985494b1ae",
+  "reference/HGB_91.json": "b1037939d377a39eee470d45fa77cc149d8a04ad18926ddf958636d5d7928b35",
+  "reference/RF_17.json": "6afceab399b4ce41b758611c3a224c78caa9ceccf8e3d3fb9c87183210835aa0",
+  "reference/AdaBoost_17.json": "7ee043e2db44ace7eda46d77aa2127d4742e65efdf24f57c4cd7abd418705a0d",
+  "reference/RF_43.json": "87362385e18a59d42709b6d144a4dbeb9ca0d510de3a82034743331c7bc32c2e",
+  "reference/test_predictions.csv": "319304e730308e60d2e986166752a8cd47cfceb93063d1ff55daf917494e2232",
+  "reference/AdaBoost_43.json": "ba01d5e8f709544acae7228b9e4b58cd9bce7eca3fddb85659948a6b49443a5c",
+  "reference/all_configurations.csv": "549be059bac385ddb95d0ca677c06cb2c7a840ea55f0d7d3041e5e740f08637a",
+  "reference/HGB_17.json": "e62513d130a73fc643f281132c1eb5ee83e14b4fe37ef5e91ff640af5f0d312f",
+  "reference/bootstrap_block_250.npy": "baf3159220581eb7994deb78f0f437cc821d6bc62440f39a948d2d8236ed9ddd",
+  "reference/RF_91.json": "69a28199fe71e7feaa7a5d1614477255e29e54c01d41be36b9aa54a34529b203",
+  "reference/AdaBoost_91.json": "3022e1352192739c3356a4444cd87841eff86bbf4860361169281eab2111a931",
+  "reference/final_selection.json": "7dfcf258240a7c9a3df0b8ecf295e3b071fabc841c3e288017f9be046de5ff8c"
+}

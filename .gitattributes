@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.npy binary
+*.ipynb text eol=lf
+# Preserve the original UCI bytes for SHA-256 verification on every platform.
+data/bank-additional-full.csv -text
+data/bank-additional-names.txt -text

@@ -1,0 +1,9 @@
+previous_condition,pdays_condition,poutcome,n,partition
+previous = 0,pdays = 999,nonexistent,30639,development
+previous > 0,pdays != 999,failure,6,development
+previous > 0,pdays != 999,success,168,development
+previous > 0,pdays = 999,failure,2087,development
+previous = 0,pdays = 999,nonexistent,4888,test descriptive
+previous > 0,pdays != 999,failure,136,test descriptive
+previous > 0,pdays != 999,success,1205,test descriptive
+previous > 0,pdays = 999,failure,2009,test descriptive

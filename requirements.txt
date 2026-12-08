@@ -1,0 +1,9 @@
+# Core reproducibility pins; project and optional notebook tools are in pyproject.toml.
+numpy==2.5.4
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.7.2
+optuna==4.5.0
+matplotlib==3.10.7
+joblib==1.6.0
+threadpoolctl==3.7.0

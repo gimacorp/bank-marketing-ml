@@ -1,0 +1,9 @@
+partition,pdays_condition,previous_condition,n
+development,pdays = 999,previous = 0,30639
+development,pdays = 999,previous > 0,2087
+development,pdays != 999,previous = 0,0
+development,pdays != 999,previous > 0,174
+test descriptive,pdays = 999,previous = 0,4888
+test descriptive,pdays = 999,previous > 0,2009
+test descriptive,pdays != 999,previous = 0,0
+test descriptive,pdays != 999,previous > 0,1341

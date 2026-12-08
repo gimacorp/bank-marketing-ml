@@ -1,0 +1,29 @@
+{
+  "wall_seconds": 403.61018862505443,
+  "workflow_fit_records": 1102,
+  "executed_fits": 292,
+  "restored_search_fit_records": 810,
+  "executed_fit_predict_seconds": 390.1203839960508,
+  "recorded_fit_predict_seconds": 1612.915334259509,
+  "fits_by_phase": {
+    "tuning": 810,
+    "training_randomness": 120,
+    "protocol_diagnostics": 90,
+    "stability": 78,
+    "importance": 3,
+    "final_refit": 1
+  },
+  "family_concurrency": 3,
+  "estimator_threads": 1,
+  "study_wall_seconds": {
+    "RF_17": 160.88534729206003,
+    "RF_43": 211.58957150008064,
+    "RF_91": 177.97521520790178,
+    "AdaBoost_17": 117.50766637502238,
+    "AdaBoost_43": 122.17961437499616,
+    "AdaBoost_91": 153.03502116608433,
+    "HGB_17": 82.06888016697485,
+    "HGB_43": 117.0205162500497,
+    "HGB_91": 83.98243404203095
+  }
+}

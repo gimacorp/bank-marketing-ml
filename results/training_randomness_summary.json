@@ -1,0 +1,109 @@
+{
+  "mean_matched_delta": 0.019139954816002686,
+  "sd_matched_delta": 0.028519900558237197,
+  "selected_wins": 46,
+  "ties": 0,
+  "pairs": 60,
+  "seed_summary": [
+    {
+      "model": "HGB tuned s43",
+      "seed": 100,
+      "mean_ap": 0.11003002473987526
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 101,
+      "mean_ap": 0.10701310885286282
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 102,
+      "mean_ap": 0.10854958739331266
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 103,
+      "mean_ap": 0.10949743572966027
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 104,
+      "mean_ap": 0.12145977733422235
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 105,
+      "mean_ap": 0.10420713030949524
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 106,
+      "mean_ap": 0.10742497161761701
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 107,
+      "mean_ap": 0.10925479109152048
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 108,
+      "mean_ap": 0.10702038366318783
+    },
+    {
+      "model": "HGB tuned s43",
+      "seed": 109,
+      "mean_ap": 0.11055932812837858
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 100,
+      "mean_ap": 0.13766799440584895
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 101,
+      "mean_ap": 0.12969648982995555
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 102,
+      "mean_ap": 0.12384285506499515
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 103,
+      "mean_ap": 0.12785275478025837
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 104,
+      "mean_ap": 0.12920291025416175
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 105,
+      "mean_ap": 0.12769393528444703
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 106,
+      "mean_ap": 0.12430963912225768
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 107,
+      "mean_ap": 0.1251953954951812
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 108,
+      "mean_ap": 0.12790501329074858
+    },
+    {
+      "model": "RF tuned s43",
+      "seed": 109,
+      "mean_ap": 0.13304909949230512
+    }
+  ]
+}

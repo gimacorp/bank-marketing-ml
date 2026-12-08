@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bank-marketing-ml"
+version = "1.0.0"
+description = "Reproducible propensity ranking with chronological validation and ensemble tuning"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+authors = [{name = "Karim Gimadiev"}]
+dependencies = [
+  "numpy==2.5.4",
+  "pandas==2.3.3",
+  "scipy==1.16.3",
+  "scikit-learn==1.7.2",
+  "optuna==4.5.0",
+  "matplotlib==3.10.7",
+  "joblib==1.6.0",
+  "threadpoolctl==3.7.0",
+]
+
+[project.optional-dependencies]
+notebook = ["nbformat==5.10.4", "nbclient==0.10.2", "ipykernel>=7,<8", "jupyterlab>=4.4,<5"]
+dev = ["pytest>=8.4,<9", "ruff>=0.14,<0.15"]
+
+[project.scripts]
+bank-marketing = "bank_marketing.cli:main"
+
+[project.urls]
+Repository = "https://github.com/gimacorp/bank-marketing-ml"
+Issues = "https://github.com/gimacorp/bank-marketing-ml/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

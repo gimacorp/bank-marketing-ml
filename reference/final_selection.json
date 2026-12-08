@@ -1,0 +1,35 @@
+{
+  "selected": {
+    "label": "RF tuned s43",
+    "family": "RF",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 4,
+      "min_samples_leaf": 11,
+      "feature_mode": "fraction",
+      "max_samples": 0.6048937270528705,
+      "feature_fraction": 0.7990572550930239
+    }
+  },
+  "runner_up": {
+    "label": "HGB tuned s43",
+    "family": "HGB",
+    "params": {
+      "max_iter": 200,
+      "learning_rate": 0.020040223797694042,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 11,
+      "l2_mode": "positive",
+      "max_features": 0.5602863141098168,
+      "l2_regularization": 0.07519535747427089
+    }
+  },
+  "mean_ap": 0.12072698099307762,
+  "sd_ap": 0.08819011420693977,
+  "threshold": 0.11580703688368288,
+  "threshold_development_f1": 0.1919293314595463,
+  "threshold_rows": 11844,
+  "threshold_source": "selected forward scheme A",
+  "unique_configurations": 13,
+  "selection_completed_before_test": true
+}

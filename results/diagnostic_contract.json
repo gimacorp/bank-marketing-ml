@@ -1,0 +1,21 @@
+{
+  "history": {
+    "development_discrepant": 2087,
+    "test_discrepant": 2009,
+    "interpretation": "pdays != 999 is a recorded-interval indicator; previous > 0 is a separate history-count condition",
+    "mechanism": "unresolved in the released metadata; no substantive mechanism inferred"
+  },
+  "window_reuse": {
+    "total_validation_appearances": 23688,
+    "unique_validation_rows": 13818,
+    "all_within_tuning_validation": true,
+    "reused_validation_appearances": 9870,
+    "interpretation": "descriptive boundary/history sensitivity with adaptive development reuse"
+  },
+  "development_only_sensitivity": true,
+  "selected_configuration_changed": false,
+  "threshold_changed": false,
+  "test_predictions_changed": false,
+  "additional_protocol_fits": 90,
+  "post_assessment_diagnostic": true
+}

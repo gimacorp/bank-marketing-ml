@@ -1,0 +1,81 @@
+{
+  "model": "RF tuned s43",
+  "training_rows": 32899,
+  "purged_rows": 1,
+  "test_rows": 8238,
+  "test_positives": 2540,
+  "ap": 0.45534309235762493,
+  "auc": 0.6735319824886754,
+  "brier": 0.24046594746106706,
+  "logloss": 0.7455799161187425,
+  "prevalence": 0.3083272638990046,
+  "default_threshold": {
+    "threshold": 0.5,
+    "tn": 5508,
+    "fp": 190,
+    "fn": 2350,
+    "tp": 190,
+    "precision": 0.5,
+    "recall": 0.07480314960629922,
+    "f1": 0.13013698630136986,
+    "accuracy": 0.6916727361009953,
+    "contact_fraction": 0.04612770089827628
+  },
+  "development_threshold": {
+    "threshold": 0.11580703688368288,
+    "tn": 4880,
+    "fp": 818,
+    "fn": 1441,
+    "tp": 1099,
+    "precision": 0.5732916014606155,
+    "recall": 0.4326771653543307,
+    "f1": 0.49315683194974197,
+    "accuracy": 0.725782957028405,
+    "contact_fraction": 0.2327021121631464
+  },
+  "top20": {
+    "selected_rows": 1648,
+    "positives": 896,
+    "precision": 0.5436893203883495,
+    "recall": 0.352755905511811,
+    "lift": 1.7633514257319776,
+    "capacity_fraction": 0.2
+  },
+  "selection_sha256_before_test": "7dfcf258240a7c9a3df0b8ecf295e3b071fabc841c3e288017f9be046de5ff8c",
+  "mean_probability": 0.1243236941215371,
+  "observed_prevalence": 0.3083272638990046,
+  "training_prior_reference": {
+    "ap": 0.3083272638990046,
+    "auc": 0.5,
+    "brier": 0.273054493925762,
+    "logloss": 0.8941111445186691,
+    "prevalence": 0.3083272638990046
+  },
+  "test_prevalence_reference_brier": 0.21326156223555817,
+  "bootstrap": [
+    {
+      "block_rows": 50,
+      "draws": 2000,
+      "ap_low": 0.4219398548773887,
+      "ap_high": 0.49126128332337016,
+      "auc_low": 0.6519119948193033,
+      "auc_high": 0.6968164600450117
+    },
+    {
+      "block_rows": 100,
+      "draws": 2000,
+      "ap_low": 0.41720967083529764,
+      "ap_high": 0.5008039507400429,
+      "auc_low": 0.6457087845923878,
+      "auc_high": 0.7017305774647271
+    },
+    {
+      "block_rows": 250,
+      "draws": 2000,
+      "ap_low": 0.4053371653833876,
+      "ap_high": 0.5151219909047474,
+      "auc_low": 0.6356182273455655,
+      "auc_high": 0.7143071552340454
+    }
+  ]
+}

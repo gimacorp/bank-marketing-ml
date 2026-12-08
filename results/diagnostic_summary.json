@@ -1,0 +1,11 @@
+{
+  "selected_wins_among_three_configurations": 4,
+  "diagnostic_conditions": 6,
+  "selected_gap_ap_min": 0.1207269809930776,
+  "selected_gap_ap_max": 0.127394215193017,
+  "gap_0_delta": 0.0066672341999393925,
+  "gap_200_delta": 0.001216656207047792,
+  "purge_off_delta": 0.00118971893406139,
+  "same_macro_at_lag50": 0.8538508371385084,
+  "dependence_lag50": 0.0743424283088565
+}

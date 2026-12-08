@@ -1,0 +1,21 @@
+partition,feature,n,unknown_rows,unknown_fraction
+development,job,32900,265,0.008054711246200608
+development,marital,32900,62,0.001884498480243161
+development,education,32900,1322,0.040182370820668695
+development,default,32900,8004,0.24328267477203647
+development,housing,32900,781,0.023738601823708207
+development,loan,32900,781,0.023738601823708207
+development,contact,32900,0,0.0
+development,month,32900,0,0.0
+development,day_of_week,32900,0,0.0
+development,poutcome,32900,0,0.0
+test descriptive,job,8238,64,0.007768875940762321
+test descriptive,marital,8238,18,0.0021849963583394027
+test descriptive,education,8238,409,0.04964797280893421
+test descriptive,default,8238,580,0.07040543821315853
+test descriptive,housing,8238,209,0.025370235494051954
+test descriptive,loan,8238,209,0.025370235494051954
+test descriptive,contact,8238,0,0.0
+test descriptive,month,8238,0,0.0
+test descriptive,day_of_week,8238,0,0.0
+test descriptive,poutcome,8238,0,0.0

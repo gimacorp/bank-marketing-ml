@@ -1,0 +1,7 @@
+{
+  "total_validation_appearances": 23688,
+  "unique_validation_rows": 13818,
+  "all_within_tuning_validation": true,
+  "reused_validation_appearances": 9870,
+  "interpretation": "descriptive boundary/history sensitivity with adaptive development reuse"
+}

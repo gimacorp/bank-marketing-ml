@@ -1,0 +1,50 @@
+{
+  "total_rows": 41188,
+  "original_features": 20,
+  "model_input_columns": 20,
+  "numeric_columns": [
+    "age",
+    "campaign",
+    "pdays",
+    "previous",
+    "emp.var.rate",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "euribor3m",
+    "nr.employed",
+    "pdays_recorded"
+  ],
+  "categorical_columns": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "day_of_week",
+    "poutcome"
+  ],
+  "development_rows": 32900,
+  "test_rows": 8238,
+  "gap_rows": 50,
+  "development_positives": 2100,
+  "development_prevalence": 0.06382978723404255,
+  "development_feature_groups": 31089,
+  "development_extra_duplicate_rows": 1811,
+  "development_unknown_counts": {
+    "job": 265,
+    "marital": 62,
+    "education": 1322,
+    "default": 8004,
+    "housing": 781,
+    "loan": 781,
+    "contact": 0,
+    "month": 0,
+    "day_of_week": 0,
+    "poutcome": 0
+  },
+  "development_sentinel_999": 32726,
+  "raw_missing": 0
+}
