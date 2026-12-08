@@ -70,9 +70,7 @@ def test_fresh_search_budget_and_objective_use_only_supplied_tuning_windows(proj
         assert phase == "tuning"
 
 
-def test_selected_model_refit_reproduces_holdout_probabilities(project, dataset):
-    import pandas as pd
-
+def test_selected_model_refit_is_seeded_and_exceeds_constant_baselines(project, dataset):
     _, X, y, groups, dev, test = dataset
     selection = json.loads((project / "reference/final_selection.json").read_text())
     train = dev[~np.isin(groups[dev], groups[test])]
@@ -87,5 +85,37 @@ def test_selected_model_refit_reproduces_holdout_probabilities(project, dataset)
     with threadpool_limits(limits=1):
         model.fit(X.iloc[train], y[train])
         actual = model.predict_proba(X.iloc[test])[:, 1]
-    expected = pd.read_csv(project / "reference/test_predictions.csv").probability.to_numpy()
-    np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-14)
+    repeated = Pipeline(
+        [
+            ("preprocess", make_preprocessor(X)),
+            ("model", make_model(selected["family"], selected["params"])),
+        ]
+    )
+    with threadpool_limits(limits=1):
+        repeated.fit(X.iloc[train], y[train])
+        repeated_p = repeated.predict_proba(X.iloc[test])[:, 1]
+    np.testing.assert_allclose(actual, repeated_p, rtol=1e-12, atol=1e-14)
+    assert np.isfinite(actual).all() and ((actual >= 0) & (actual <= 1)).all()
+    scores = metrics(y[test], actual)
+    baseline = metrics(y[test], np.full(len(test), y[train].mean()))
+    assert scores["ap"] > baseline["ap"]
+    assert scores["auc"] > 0.6
+    assert scores["brier"] < baseline["brier"]
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_reference_selection_differences_are_reported_and_strict_mode_enforces_them(
+    project, tmp_path, strict
+):
+    exp = Experiment(project, tmp_path / str(strict), strict_reference=strict)
+    changed = json.loads((project / "reference/final_selection.json").read_text())
+    changed["threshold"] += 1e-6
+    if strict:
+        with pytest.raises(AssertionError, match="Strict reference selection"):
+            exp.assert_frozen_selection(changed)
+    else:
+        exp.assert_frozen_selection(changed)
+    comparison = json.loads((exp.results_dir / "selection_reference_comparison.json").read_text())
+    assert comparison["selected_configuration_matches"]
+    assert not comparison["threshold_matches"]
+    assert comparison["threshold_delta"] > 0

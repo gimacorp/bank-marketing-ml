@@ -21,7 +21,7 @@ def main():
 
 Predict term-deposit subscription **before a call** and examine ensemble tuning under chronological distribution shift.
 
-The notebook defaults to a quick analysis of the committed evidence. Its calculations and figures are available immediately after installing the project. Set `REPRODUCE_EXPERIMENT=True` to refit the recorded-mode experiment; set `FRESH_SEARCH=True` as well to rerun all 270 tuning trials.
+The narrative and headline numbers describe the recorded reference environment. CPU/compiler differences can change split ties; refit outputs report their own metrics and reference comparisons. The notebook defaults to a quick analysis of the committed evidence. Its calculations and figures are available immediately after installing the project. Set `REPRODUCE_EXPERIMENT=True` to refit the recorded-mode experiment; set `FRESH_SEARCH=True` as well to rerun all 270 tuning trials.
 
 Setup from the repository root: `python -m pip install -e ".[notebook,dev]"`.
 The same implementation is exposed through `python -m bank_marketing run`.""")
@@ -88,7 +88,7 @@ The quick default path recomputes numerical/semantic checks against recorded pre
     experiment.run()
     build_figures(experiment.root)
     analysis_root = experiment.root
-    checks = validate_run(analysis_root)
+    checks = validate_run(analysis_root, strict_reference=False)
 else:
     analysis_root = PROJECT
     checks = validate_run(PROJECT, check_model=False, save=False)

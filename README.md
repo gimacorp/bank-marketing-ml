@@ -12,7 +12,7 @@ The focus is the complete experiment: feature availability, chronological valida
 
 ## Results at a glance
 
-The selected Random Forest is evaluated on **8,238 later contacts** with a positive rate of **30.83%**.
+The recorded reference Random Forest is evaluated on **8,238 later contacts** with a positive rate of **30.83%**. Tables below describe that recorded run.
 
 | Holdout measure | Result | Interpretation |
 |---|---:|---|
@@ -132,6 +132,8 @@ python -m bank_marketing figures --run-dir outputs/reproduction
 | `recorded` | 810 restored | 292 | 1,102 |
 | `fresh` | 810 recomputed | 292 | 1,102 |
 
+CPU/compiler differences can change tree split ties despite fixed seeds. Normal reruns compute their own development selection and scores, then write search/selection/prediction comparison files against the reference. Add `--strict-reference` to require exact reference-environment agreement.
+
 The 292 downstream fits comprise 78 common-window evaluations, 120 estimator-seed evaluations, 3 importance fits, 1 final refit and 90 protocol-diagnostic fits. Recorded mode took approximately 7 minutes on the reference machine; runtime depends on hardware. Bootstrap draws and permutation predictions add computation beyond the fit count.
 
 `verify` independently recomputes metrics, group definitions, chronology and reference consistency from the committed evidence. A full `run` additionally checks the newly trained model against its persisted probabilities. Exact reference checks target the pinned environment; diagnostic windows remain dependent.
@@ -157,7 +159,7 @@ ruff check src tests scripts
 ruff format --check src tests scripts
 ```
 
-GitHub Actions checks formatting, tests, reference integrity and a selected-model refit on Python 3.12 and 3.13. A manual workflow option runs the full recorded-mode experiment. [Reproduction details](docs/reproducibility.md) describe what each check establishes.
+GitHub Actions checks formatting, tests, reference integrity, same-environment seeded repeatability and selected-model baseline performance on Python 3.12 and 3.13. A manual workflow option runs the full recorded-mode experiment. [Reproduction details](docs/reproducibility.md) describe what each check establishes.
 
 ## Boundaries and next experiments
 

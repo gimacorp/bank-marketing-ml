@@ -34,6 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="Reproduce the complete fixed-protocol experiment")
     run.add_argument("--search-mode", choices=["recorded", "fresh"], default="recorded")
     run.add_argument("--output-dir", type=Path, default=Path("outputs/reproduction"))
+    run.add_argument(
+        "--strict-reference",
+        action="store_true",
+        help="Require exact reference-environment agreement",
+    )
     figures = sub.add_parser("figures", help="Rebuild figures from saved results")
     figures.add_argument("--run-dir", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -51,10 +56,15 @@ def main(argv: list[str] | None = None) -> int:
         from .validation import validate_run
 
         verify_assets(project)
-        experiment = Experiment(project, args.output_dir, fresh_search=args.search_mode == "fresh")
+        experiment = Experiment(
+            project,
+            args.output_dir,
+            fresh_search=args.search_mode == "fresh",
+            strict_reference=args.strict_reference,
+        )
         result = experiment.run()
         build_figures(experiment.root)
-        validation = validate_run(experiment.root)
+        validation = validate_run(experiment.root, strict_reference=args.strict_reference)
         print(
             json.dumps({"holdout": result["final"], "checks_passed": validation["count"]}, indent=2)
         )

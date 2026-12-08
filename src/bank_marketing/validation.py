@@ -1,7 +1,7 @@
 """Independent numerical, chronological and semantic validation of run artifacts."""
 
 
-def validate_run(root, *, check_model=True, save=True):
+def validate_run(root, *, check_model=True, save=True, strict_reference=True):
     """Independently verify numerical, semantic and information-boundary invariants."""
     import hashlib
     import json
@@ -22,6 +22,7 @@ def validate_run(root, *, check_model=True, save=True):
     root = Path(root)
     R = root / "results"
     checks = []
+    comparisons = []
 
     def load(name):
         return json.loads((R / name).read_text())
@@ -30,6 +31,11 @@ def validate_run(root, *, check_model=True, save=True):
         checks.append({"check": name, "passed": bool(condition)})
         if not condition:
             raise AssertionError(name)
+
+    def compare(name, condition):
+        comparisons.append({"comparison": name, "matches_reference": bool(condition)})
+        if strict_reference:
+            check(name, condition)
 
     def near(a, b):
         return bool(np.isclose(a, b, rtol=1e-11, atol=1e-13))
@@ -53,7 +59,7 @@ def validate_run(root, *, check_model=True, save=True):
     test = split[split.partition == "test"].source_row.to_numpy()
     check(
         "chronological protected split",
-        len(dev) == 32900 and len(test) == 8238 and dev.max() + 51 == test.min(),
+        len(dev) == 32900 and len(test) == 8238 and (dev.max() + 51 == test.min()),
     )
     groups = pd.util.hash_pandas_object(raw.drop(columns=["y", "duration"]), index=False).to_numpy()
     check(
@@ -65,7 +71,7 @@ def validate_run(root, *, check_model=True, save=True):
     X["pdays"] = X.pdays.replace(999, np.nan)
     check(
         "raw model schema excludes duration and target",
-        "duration" not in X and "y" not in X and X.shape[1] == 20,
+        "duration" not in X and "y" not in X and (X.shape[1] == 20),
     )
     check(
         "recorded-pdays flag exact semantics",
@@ -100,7 +106,7 @@ def validate_run(root, *, check_model=True, save=True):
         tr = before[~np.isin(groups[before], groups[va])]
         check(
             row.fold + " chronology and tuple purge",
-            tr.max() + 50 < va.min() and not set(groups[tr]) & set(groups[va]),
+            tr.max() + 50 < va.min() and (not set(groups[tr]) & set(groups[va])),
         )
         check(
             row.fold + " counts and prevalence",
@@ -130,42 +136,50 @@ def validate_run(root, *, check_model=True, save=True):
         and {(s["family"], s["seed"]) for s in studies}
         == {(f, s) for f in ["RF", "AdaBoost", "HGB"] for s in [17, 43, 91]},
     )
-    check("equal full budget", len(trials) == 270 and all(len(s["trials"]) == 30 for s in studies))
+    check(
+        "equal full budget", len(trials) == 270 and all((len(s["trials"]) == 30 for s in studies))
+    )
     check(
         "three completed folds per trial",
-        all(t["state"] == "COMPLETE" and len(t["fold_ap"]) == 3 for t in trials),
+        all((t["state"] == "COMPLETE" and len(t["fold_ap"]) == 3 for t in trials)),
     )
-    check("objective arithmetic mean", all(near(t["ap"], np.mean(t["fold_ap"])) for t in trials))
+    check("objective arithmetic mean", all((near(t["ap"], np.mean(t["fold_ap"])) for t in trials)))
     for study in studies:
         ref = json.loads(
             (root / "reference" / f"{study['family']}_{study['seed']}.json").read_text()
         )
-        check(
+        compare(
             f"{study['family']} s{study['seed']} all trials reproduced",
             all(
-                a["params"] == b["params"] and near(a["ap"], b["ap"])
-                for a, b in zip(study["trials"], ref["trials"], strict=True)
+                (
+                    a["params"] == b["params"] and near(a["ap"], b["ap"])
+                    for a, b in zip(study["trials"], ref["trials"], strict=True)
+                )
             ),
         )
         check(
             f"{study['family']} s{study['seed']} best winner correct",
-            near(study["best_ap"], max(t["ap"] for t in study["trials"]))
-            and study["params"] == ref["params"],
+            near(study["best_ap"], max((t["ap"] for t in study["trials"])))
+            and study["params"] == study["trials"][study["best_trial"]]["params"],
         )
     check(
         "conditional RF feature fraction",
         all(
-            ("feature_fraction" in t["params"]) == (t["params"]["feature_mode"] == "fraction")
-            for t in trials
-            if t["family"] == "RF"
+            (
+                ("feature_fraction" in t["params"]) == (t["params"]["feature_mode"] == "fraction")
+                for t in trials
+                if t["family"] == "RF"
+            )
         ),
     )
     check(
         "conditional HGB positive L2",
         all(
-            ("l2_regularization" in t["params"]) == (t["params"]["l2_mode"] == "positive")
-            for t in trials
-            if t["family"] == "HGB"
+            (
+                ("l2_regularization" in t["params"]) == (t["params"]["l2_mode"] == "positive")
+                for t in trials
+                if t["family"] == "HGB"
+            )
         ),
     )
     allc = pd.read_csv(R / "all_configurations.csv").sort_values(
@@ -185,7 +199,7 @@ def validate_run(root, *, check_model=True, save=True):
     check(
         "frozen choice follows original rule", allc.iloc[0].model == selection["selected"]["label"]
     )
-    check(
+    compare(
         "frozen selection byte identity",
         digest(R / "final_selection.json") == digest(root / "reference/final_selection.json"),
     )
@@ -210,7 +224,7 @@ def validate_run(root, *, check_model=True, save=True):
         "test source rows and targets",
         np.array_equal(pred.source_row, test) and np.array_equal(yy, y[test]),
     )
-    check(
+    compare(
         "all original holdout probabilities exactly preserved",
         np.array_equal(p, expected.probability.to_numpy()),
     )
@@ -237,7 +251,7 @@ def validate_run(root, *, check_model=True, save=True):
     tr = dev[~np.isin(groups[dev], groups[test])]
     check(
         "final training isolation and count",
-        len(tr) == 32899 and not set(groups[tr]) & set(groups[test]),
+        len(tr) == 32899 and (not set(groups[tr]) & set(groups[test])),
     )
     ss = pd.read_csv(R / "test_slices.csv").set_index("slice")
     check("literal pdays labels present", {"pdays != 999", "pdays = 999"} <= set(ss.index))
@@ -316,7 +330,7 @@ def validate_run(root, *, check_model=True, save=True):
     check("gap sensitivity covers 0 50 200", set(diag[diag.variant == "gap"].gap) == {0, 50, 200})
     check(
         "window sensitivity covers 10 and 14 percent",
-        set(diag[diag.variant == "window"].validation_fraction) == {0.10, 0.14},
+        set(diag[diag.variant == "window"].validation_fraction) == {0.1, 0.14},
     )
     check(
         "tuple purge-off sensitivity included",
@@ -327,9 +341,9 @@ def validate_run(root, *, check_model=True, save=True):
         "diagnostic role and frozen outputs explicit",
         contract["post_assessment_diagnostic"]
         and contract["development_only_sensitivity"]
-        and not contract["selected_configuration_changed"]
-        and not contract["threshold_changed"]
-        and not contract["test_predictions_changed"],
+        and (not contract["selected_configuration_changed"])
+        and (not contract["threshold_changed"])
+        and (not contract["test_predictions_changed"]),
     )
     fit = pd.read_csv(R / "fit_log.csv")
     restored = fit.restored_from_cache.astype(bool)
@@ -338,7 +352,7 @@ def validate_run(root, *, check_model=True, save=True):
         "executed and restored costs separated",
         timing["executed_fits"] == int((~restored).sum())
         and timing["restored_search_fit_records"] == int(restored.sum())
-        and timing["executed_fits"] + timing["restored_search_fit_records"] == 1102,
+        and (timing["executed_fits"] + timing["restored_search_fit_records"] == 1102),
     )
     check(
         "one final refit and 90 added diagnostic fits",
@@ -348,13 +362,21 @@ def validate_run(root, *, check_model=True, save=True):
         a = np.load(R / f"bootstrap_block_{length}.npy")
         b = np.load(root / "reference" / f"bootstrap_block_{length}.npy")
         row = pd.read_csv(R / "bootstrap_intervals.csv").set_index("block_rows").loc[length]
-        check(f"block{length} frozen draws", a.shape == (2000, 2) and np.array_equal(a, b))
+        if a.shape != (2000, 2):
+            raise AssertionError(f"Invalid block{length} bootstrap shape: {a.shape}")
+        compare(f"block{length} frozen draws", np.array_equal(a, b))
         check(
             f"block{length} AP quantiles",
             near(np.quantile(a[:, 0], 0.025), row.ap_low)
             and near(np.quantile(a[:, 0], 0.975), row.ap_high),
         )
-    result = {"passed": True, "count": len(checks), "checks": checks}
+    result = {
+        "passed": True,
+        "count": len(checks),
+        "checks": checks,
+        "strict_reference": strict_reference,
+        "reference_comparisons": comparisons,
+    }
     if save:
         (R / "validation.json").write_text(json.dumps(result, indent=2))
     return result

@@ -11,7 +11,8 @@
 
 Recorded mode restores search studies and freshly recomputes downstream
 models/evaluation. Fresh mode regenerates the search and checks the trial path
-against these records. Reference probabilities are used to validate reproduction
+against these records when strict-reference mode is requested. Portable mode
+reports the differences alongside the newly calculated evaluation. Reference probabilities are used to validate reproduction
 after scoring; model choice and threshold are produced by development evaluation.
 
 The final predictions describe one historical bank and period. New model choices

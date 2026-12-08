@@ -31,6 +31,10 @@ randomness. The threshold is selected on pooled forward scheme-A development F1.
 
 ## Evidence
 
+These values describe the recorded reference run. Portable reruns report their
+own evaluation and numeric agreement with the reference; CPU/compiler-dependent
+split ties can change probabilities despite fixed seeds.
+
 | Measure | Value |
 |---|---:|
 | Mean development AP ± window SD | .1207 ± .0882 |
