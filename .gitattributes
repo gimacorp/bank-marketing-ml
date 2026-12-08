@@ -3,5 +3,5 @@
 *.npy binary
 *.ipynb text eol=lf
 # Preserve the original UCI bytes for SHA-256 verification on every platform.
-data/bank-additional-full.csv -text
-data/bank-additional-names.txt -text
+data/bank-additional-full.csv -text -whitespace
+data/bank-additional-names.txt -text -whitespace
